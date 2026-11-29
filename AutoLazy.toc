@@ -3,7 +3,8 @@
 ## Notes: Rolls on farm items, accepts bind-on-pickup, hides roll spam, Shift turn-ins and a minimap button tray
 ## Author: Fostercare5988
 ## X-Maintainer: Fostercare5988
-## Version: 1.0.2
+## Version: 1.0.3
+## IconTexture: Interface\AddOns\AutoLazy\media\AutoLazy-Icon
 ## SavedVariables: AutoLazyDB
 ## LoadSavedVariablesFirst: 1
 Core.lua

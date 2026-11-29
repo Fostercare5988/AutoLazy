@@ -44,7 +44,7 @@ launcher:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 -- in layout-cache.txt per character.
 launcher:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -167, -225)
 local icon = launcher:CreateTexture(nil, "BACKGROUND")
-icon:SetTexture("Interface\\Icons\\INV_Misc_Bag_08")
+icon:SetTexture("Interface\\AddOns\\AutoLazy\\media\\AutoLazy-Icon") -- asleep: a big Z and two small ones
 icon:SetWidth(20)
 icon:SetHeight(20)
 icon:SetPoint("CENTER", launcher, "CENTER", 0, 1)

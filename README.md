@@ -18,6 +18,6 @@ For **World of Warcraft 1.12.1** with [ClassicAPI](https://github.com/brues-code
 
 Type **`/autolazy`** (or **`/al`** when AtlasLoot, or another addon, does not use it), or open **Game Menu > AddOn Options > AutoLazy**.
 
-The AutoLazy button: **left-click** for the tray, **right-click** for the settings, **drag** to move it. A click outside the tray or Escape closes it.
+The AutoLazy button (the sleepy Zz): **left-click** for the tray, **right-click** for the settings, **drag** to move it. A click outside the tray or Escape closes it.
 
 Zanza's potions: choose Spirit (or Swiftness) once by hand; Shift then hands in the rest for that one. Choose the other by hand to switch.
