@@ -1,5 +1,6 @@
 -- Shift turn-ins: every complete quest at a quest giver, the biggest first;
--- offered turn-ins you carry the items for; the reward chosen last time.
+-- offered turn-ins you carry the items for; the reward chosen last time for
+-- that quest.
 -- Accepting a quest stays the player's.
 local _, AL = ...
 local db = AutoLazyDB
@@ -9,11 +10,20 @@ local offered                        -- the offered quest of our last pick
 local refused = {}                   -- offered quests that asked to be accepted
 local loading = {}                   -- quests whose objectives were asked for
 local repeatNpc, repeatQuest         -- the last turn-in, by hand or by Shift
-local completing                     -- the quest giver of the open reward page
-local rewards = {}                   -- a reward page's choices -> the item chosen there
+local completing, completingQuest    -- the quest giver and the quest of the open reward page
+local rewards = {}                   -- quest ID -> the reward item chosen last time
 
 local function Shift() return IsLeftShiftKeyDown() or IsRightShiftKeyDown() end
-local function Giver() return UnitGUID("npc") or UnitGUID("target") end
+-- The open quest window's own: a creature, object, item or sharing player
+-- (### C_QuestLog.GetQuestDialogInfo()); gossip is not a quest window.
+local function Giver()
+    local dialog = C_QuestLog.GetQuestDialogInfo()
+    return dialog and dialog.questGiverGUID or UnitGUID("npc")
+end
+local function DialogQuest()
+    local dialog = C_QuestLog.GetQuestDialogInfo()
+    return dialog and dialog.questID
+end
 local function Step() npc, lastStep = Giver(), GetTime() end
 
 -- A step is ours while Shift is down, or at the same quest giver within 2 s of our
@@ -84,17 +94,11 @@ local function Pick(greeting)
     end
 end
 
--- What the reward page offers, as one key.
-local function Choices(n)
-    local key = ""
-    for i = 1, n do key = key .. (GetQuestItemID("choice", i) or 0) .. ":" end
-    return key
-end
-
 -- The player's own choice, and ours, is the one taken next time.
 hooksecurefunc("GetQuestReward", function(choice)
-    local n = GetNumQuestChoices()
-    if choice and n > 1 then rewards[Choices(n)] = GetQuestItemID("choice", choice) end
+    if choice and completingQuest and GetNumQuestChoices() > 1 then
+        rewards[completingQuest] = GetQuestItemID("choice", choice)
+    end
 end)
 
 local on = {}
@@ -110,7 +114,7 @@ end
 
 -- An accept page: the chain stops, and that offer is not picked again until it is turned in.
 function on.QUEST_DETAIL()
-    if offered and npc == Giver() and GetTime() - lastStep <= 2 then refused[offered] = true end
+    if offered and offered == DialogQuest() then refused[offered] = true end
     offered = nil
 end
 
@@ -119,11 +123,11 @@ function on.QUEST_PROGRESS()
 end
 
 function on.QUEST_COMPLETE()
-    completing = Giver()
+    completing, completingQuest = Giver(), DialogQuest()
     if not Ours() then return end
     local n = GetNumQuestChoices()
     if n <= 1 then Step(); return GetQuestReward(n) end -- as QuestFrame.lua does: 0 with no choice
-    local want = rewards[Choices(n)]
+    local want = rewards[completingQuest]
     for i = 1, n do
         if want and GetQuestItemID("choice", i) == want then Step(); return GetQuestReward(i) end
     end
