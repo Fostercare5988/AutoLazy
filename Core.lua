@@ -1,7 +1,7 @@
 -- AutoLazy: farm-item rolls, bind-on-pickup warnings, quiet roll chat, Shift
 -- turn-ins and one tray for the minimap buttons. Its page in ClassicAPI's
 -- Settings window (AddOn Options, /autolazy, or /al when no other addon has it).
--- Doc headings are ClassicAPI's docs/API.md; "FrameXML" is the client's own code.
+-- Doc headings are ClassicAPI's docs/api; "FrameXML" is the client's own code.
 if not CLASSIC_API_VERSION then error("AutoLazy needs ClassicAPI.", 0) end
 
 local _, AL = ...
