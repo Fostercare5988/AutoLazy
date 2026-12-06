@@ -7,7 +7,7 @@ For **World of Warcraft 1.12.1** with [ClassicAPI](https://github.com/brues-code
 - **Auto-roll farm items.** Need, Greed, Pass or Manual for Corrupted Sand (The Black Morass), Bijous and Coins (Zul'Gurub), Scarabs (Ruins of Ahn'Qiraj) and Wartorn Scraps (Naxxramas), inside their instance only. Every other item is left to you.
 - **Accept bind-on-pickup.** The "will bind to you" warning is accepted when you loot or roll, solo, in a party or in a raid.
 - **Hide roll spam.** The roll lines leave chat; the winner, the items you receive and money stay.
-- **Shift turn-ins.** Hold Shift when a quest giver opens. Every complete quest is turned in, the one that asks for the most items first, and turn-ins you carry the items for (scourgestones, Armor Scraps, Zanza's Potent Potables) are done too, again and again while you hold Shift. A reward is taken when there is one; when there are several, the one you chose by hand last time for the same quest. Accepting a quest stays yours.
+- **Shift quests and gossip.** Hold Shift when a quest giver opens. Every complete quest is turned in, the one that asks for the most items first, and turn-ins you carry the items for (scourgestones, Armor Scraps, Zanza's Potent Potables) are done too, again and again while you hold Shift. Every other quest offered is accepted, grey ones too. A reward is taken when there is one; when there are several, the one you chose by hand last time for the same quest. An NPC with only one chat option and no quest for you (a flight master, a vendor, a battlemaster) opens it; of several options, none is chosen.
 - **Minimap tray.** The other addons' minimap buttons move into one panel behind the AutoLazy button. Pirate Radio and Group Finder can be hidden.
 
 ## Install

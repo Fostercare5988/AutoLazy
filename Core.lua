@@ -1,5 +1,5 @@
 -- AutoLazy: farm-item rolls, bind-on-pickup warnings, quiet roll chat, Shift
--- turn-ins and one tray for the minimap buttons. Its page in ClassicAPI's
+-- quests and gossip, and one tray for the minimap buttons. Its page in ClassicAPI's
 -- Settings window (AddOn Options, /autolazy, or /al when no other addon has it).
 -- Doc headings are ClassicAPI's docs/api; "FrameXML" is the client's own code.
 if not CLASSIC_API_VERSION then error("AutoLazy needs ClassicAPI.", 0) end
@@ -21,7 +21,7 @@ local PAGE = {
     { "confirmBind", "Accept bind-on-pickup", "Accepts the \"will bind to you\" warning when you loot or roll, anywhere.", true },
     { "hideRollChat", "Hide roll spam", "Roll lines leave chat. The winner, the items you receive and money stay.", true },
     "Quests",
-    { "shiftQuests", "Shift turn-ins", "Hold Shift when a quest giver opens: every complete quest is turned in, the biggest first, and turn-ins you carry the items for are done too. A reward is taken when there is one, or the one you chose last time. Accepting a quest stays yours.", true },
+    { "shiftQuests", "Shift quests and gossip", "Hold Shift when a quest giver opens: every complete quest is turned in, the biggest first, and every offered quest is accepted. A reward is taken when there is one, or the one you chose last time for that quest. An NPC with only one chat option (a flight master, a vendor) opens it.", true },
     "Minimap",
     { "tray", "Minimap tray", "The other addons' minimap buttons move into one panel, opened by the AutoLazy button. Drag the button to move it; right-click it for this page.", true },
     { "hideRadioLfg", "Hide Pirate Radio and Group Finder", "Their minimap buttons are gone, tray included.", true },
