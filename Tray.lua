@@ -99,7 +99,10 @@ local function CloseUnlessOver()
 end
 tray:SetScript("OnShow", function() this:RegisterEvent("GLOBAL_MOUSE_UP") end)
 tray:SetScript("OnHide", function() this:UnregisterEvent("GLOBAL_MOUSE_UP") end)
-tray:SetScript("OnEvent", function() C_Timer.After(0, CloseUnlessOver) end)
+-- Timers take containers made once: a Lua function makes a new one each time
+-- (garbage; ### C_FunctionContainers.CreateCallback).
+local closeLater = C_FunctionContainers.CreateCallback(CloseUnlessOver)
+tray:SetScript("OnEvent", function() C_Timer.After(0, closeLater) end)
 
 -- Where a button lives now: hidden, in the tray, or on the minimap where its addon put it.
 local function Place(b)
@@ -112,9 +115,10 @@ local function Place(b)
     else
         b:SetParent(Minimap)
         b:SetFrameStrata(strata[b])
-        if home[b][1] then
+        local h = home[b]
+        if h.n > 0 then
             b:ClearAllPoints()
-            b:SetPoint(unpack(home[b]))
+            b:SetPoint(unpack(h, 1, h.n))
         end
     end
     placing = nil
@@ -127,10 +131,21 @@ local function PlaceAll()
 end
 AL.apply.tray, AL.apply.hideRadioLfg = PlaceAll, PlaceAll
 
+-- Where its addon put a button, written into the button's one record: the
+-- arguments up to the last one given (n). Fixed parameters: a function that reads
+-- its ... makes a table per call in the game (KP-58).
+local function Keep(b, point, relativeTo, relativePoint, x, y)
+    local h = home[b]
+    h[1], h[2], h[3], h[4], h[5] = point, relativeTo, relativePoint, x, y
+    local n = 5
+    while n > 0 and h[n] == nil do n = n - 1 end
+    h.n = n
+end
+
 -- An addon moving its button (a drag, a settings refresh) moves where it goes back to.
-local function Moved(b, ...)
+local function Moved(b, point, relativeTo, relativePoint, x, y)
     if placing then return end
-    home[b] = { ... }
+    Keep(b, point, relativeTo, relativePoint, x, y)
     if b:GetParent() == tray then Relayout() end
 end
 
@@ -142,7 +157,8 @@ local function Adopt(b)
             and (b:IsMovable() or b:GetScript("OnDragStart")))) then return end -- map pins are neither
     known[b] = true
     buttons[#buttons + 1] = b
-    home[b], strata[b] = { b:GetPoint(1) }, b:GetFrameStrata()
+    home[b], strata[b] = {}, b:GetFrameStrata()
+    Keep(b, b:GetPoint(1))
     hooksecurefunc(b, "SetPoint", Moved)
     b:HookScript("OnShow", Relayout)
     b:HookScript("OnHide", Relayout)
@@ -155,9 +171,15 @@ end
 -- gets a parent. Until then: the minimap's children once at login, and each named
 -- Button made on the minimap after it, read a frame later once its addon set it up.
 local ready
+local made = {} -- names of the buttons made this frame
+local adoptLater = C_FunctionContainers.CreateCallback(function()
+    for i = 1, #made do Adopt(_G[made[i]]) end
+    table.wipe(made)
+end)
 hooksecurefunc("CreateFrame", function(kind, name, parent)
     if ready and kind == "Button" and name and (parent == Minimap or parent == "Minimap") then
-        C_Timer.After(0, function() Adopt(_G[name]) end)
+        made[#made + 1] = name
+        if #made == 1 then C_Timer.After(0, adoptLater) end
     end
 end)
 
