@@ -1,7 +1,8 @@
 -- Shift at a quest giver: every complete quest is turned in, the biggest first;
 -- then the offered quests, those you carry the items for first, are taken (an
 -- accept page is accepted); the reward chosen last time for that quest; with no
--- quest left, an NPC's only gossip option is chosen.
+-- quest left, an NPC's only gossip option is chosen. A banker opens the bank
+-- without Shift.
 local _, AL = ...
 local db = AutoLazyDB
 
@@ -102,12 +103,26 @@ hooksecurefunc("GetQuestReward", function(choice)
     end
 end)
 
+local BANKER = 6 -- the icon type of a bank option (### Gossip, its icon table)
+-- A banker with nothing but the bank to offer: no quest, one option, the bank's.
+local function BankOnly()
+    if C_GossipInfo.GetNumOptions() ~= 1 or C_GossipInfo.GetNumActiveQuests() > 0
+        or C_GossipInfo.GetNumAvailableQuests() > 0 then return false end
+    return C_GossipInfo.GetOptions()[1].icon == BANKER
+end
+
 local on = {}
 -- No quest to pick: an NPC's only option (a flight master, a vendor) is chosen
--- (### C_GossipInfo.SelectOptionByIndex); of several, none.
+-- (### C_GossipInfo.SelectOptionByIndex); of several, none. A banker's only
+-- option, the bank, needs no Shift (the user's wish, 2026-12-09).
 function on.GOSSIP_SHOW()
-    if not (db.shiftQuests and Shift()) or Pick(false) then return end
-    if C_GossipInfo.GetNumOptions() == 1 then C_GossipInfo.SelectOptionByIndex(1) end
+    if not db.shiftQuests then return end
+    if Shift() then
+        if Pick(false) then return end
+        if C_GossipInfo.GetNumOptions() == 1 then C_GossipInfo.SelectOptionByIndex(1) end
+    elseif BankOnly() then
+        C_GossipInfo.SelectOptionByIndex(1)
+    end
 end
 function on.QUEST_GREETING() if db.shiftQuests and Shift() then Pick(true) end end
 
