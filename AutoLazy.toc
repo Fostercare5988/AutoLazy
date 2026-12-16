@@ -6,6 +6,7 @@
 ## Version: 1.2.0
 ## IconTexture: Interface\AddOns\AutoLazy\media\AutoLazy-Icon
 ## SavedVariables: AutoLazyDB
+## SavedVariablesPerCharacter: AutoLazyRewards
 ## LoadSavedVariablesFirst: 1
 Core.lua
 Loot.lua

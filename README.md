@@ -20,4 +20,4 @@ Type **`/autolazy`** (or **`/al`** when AtlasLoot, or another addon, does not us
 
 The AutoLazy button (the sleepy Zz): **left-click** for the tray, **right-click** for the settings, **drag** to move it. A click outside the tray or Escape closes it.
 
-Zanza's potions: choose Spirit (or Swiftness) once by hand; Shift then hands in the rest for that one. Choose the other by hand to switch.
+Zanza's potions: choose Spirit (or Swiftness) once by hand; Shift then hands in the rest for that one, on later days too. Choose the other by hand to switch. Each character keeps its own choices.

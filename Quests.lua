@@ -5,13 +5,14 @@
 -- without Shift.
 local _, AL = ...
 local db = AutoLazyDB
+AutoLazyRewards = AutoLazyRewards or {} -- restored first: LoadSavedVariablesFirst
+local rewards = AutoLazyRewards      -- quest ID -> the reward item this character chose last time
 
 local npc, lastStep = nil, 0         -- the quest giver of our last step, and when
 local refused = {}                   -- offers that would not go: an accept that failed, a turn-in not ready
 local loading = {}                   -- quests whose objectives were asked for
 local repeatNpc, repeatQuest         -- the last turn-in, by hand or by Shift
 local completing, completingQuest    -- the quest giver and the quest of the open reward page
-local rewards = {}                   -- quest ID -> the reward item chosen last time
 
 local function Shift() return IsLeftShiftKeyDown() or IsRightShiftKeyDown() end
 -- The open quest window's own: a creature, object, item or sharing player
@@ -96,7 +97,7 @@ local function Pick(greeting)
     end
 end
 
--- The player's own choice, and ours, is the one taken next time.
+-- The player's own choice, and ours, is the one taken next time, on later days too.
 hooksecurefunc("GetQuestReward", function(choice)
     if choice and completingQuest and GetNumQuestChoices() > 1 then
         rewards[completingQuest] = GetQuestItemID("choice", choice)
@@ -161,6 +162,14 @@ end
 function on.QUEST_TURNED_IN(questID)
     repeatNpc, repeatQuest = completing or Giver(), questID
     refused[questID] = nil
+end
+
+-- The server's list of completed quests, sent at login and after each turn-in, leaves
+-- the repeatable ones out (Quest.md "Completed quests"): a quest on it never comes back.
+function on.QUEST_QUERY_COMPLETE()
+    for quest in pairs(rewards) do
+        if C_QuestLog.IsQuestFlaggedCompleted(quest) then rewards[quest] = nil end
+    end
 end
 
 local events = CreateFrame("Frame")
