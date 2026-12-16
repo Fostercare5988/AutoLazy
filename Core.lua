@@ -96,7 +96,7 @@ end
 
 local login = CreateFrame("Frame")
 login:RegisterEvent("PLAYER_LOGIN")
-login:SetScript("OnEvent", function()
-    this:UnregisterEvent("PLAYER_LOGIN")
+login:SetScript("OnEvent", function(self)
+    self:UnregisterEvent("PLAYER_LOGIN")
     if not Claimed("/al") then SLASH_AUTOLAZY2 = "/al" end
 end)

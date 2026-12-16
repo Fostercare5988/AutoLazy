@@ -54,8 +54,8 @@ border:SetWidth(54)
 border:SetHeight(54)
 border:SetPoint("TOPLEFT", launcher, "TOPLEFT", 0, 0)
 launcher:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
-launcher:SetScript("OnDragStart", function() this:StartMoving() end)
-launcher:SetScript("OnDragStop", function() this:StopMovingOrSizing() end)
+launcher:SetScript("OnDragStart", function(self) self:StartMoving() end)
+launcher:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
 
 -- The shown buttons in rows of four, the panel beside the launcher, away from the screen edge.
 local function Layout()
@@ -83,8 +83,8 @@ local function Relayout()
     if tray:IsShown() and not opening then Layout() end
 end
 
-launcher:SetScript("OnClick", function()
-    if arg1 == "RightButton" then return AL.OpenPage() end
+launcher:SetScript("OnClick", function(_, click)
+    if click == "RightButton" then return AL.OpenPage() end
     if tray:IsShown() then return tray:Hide() end
     opening = true -- each button's OnShow fires as the panel shows
     tray:Show()
@@ -97,8 +97,8 @@ end)
 local function CloseUnlessOver()
     if not tray:IsMouseOver() and not launcher:IsMouseOver() then tray:Hide() end
 end
-tray:SetScript("OnShow", function() this:RegisterEvent("GLOBAL_MOUSE_UP") end)
-tray:SetScript("OnHide", function() this:UnregisterEvent("GLOBAL_MOUSE_UP") end)
+tray:SetScript("OnShow", function(self) self:RegisterEvent("GLOBAL_MOUSE_UP") end)
+tray:SetScript("OnHide", function(self) self:UnregisterEvent("GLOBAL_MOUSE_UP") end)
 -- Timers take containers made once: a Lua function makes a new one each time
 -- (garbage; ### C_FunctionContainers.CreateCallback).
 local closeLater = C_FunctionContainers.CreateCallback(CloseUnlessOver)
@@ -185,8 +185,8 @@ end)
 
 local login = CreateFrame("Frame")
 login:RegisterEvent("PLAYER_LOGIN")
-login:SetScript("OnEvent", function()
-    this:UnregisterEvent("PLAYER_LOGIN")
+login:SetScript("OnEvent", function(self)
+    self:UnregisterEvent("PLAYER_LOGIN")
     for _, b in ipairs({ Minimap:GetChildren() }) do Adopt(b) end -- vanillaforge-ignore: D1, D2 (once)
     launcher:SetShown(db.tray)
     ready = true
