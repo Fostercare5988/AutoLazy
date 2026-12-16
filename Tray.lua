@@ -29,7 +29,7 @@ tray:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
     edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 16,
     insets = { left = 4, right = 4, top = 4, bottom = 4 } })
 tray:SetBackdropColor(0, 0, 0, 0.9)
-UISpecialFrames[#UISpecialFrames + 1] = "AutoLazyTray" -- Escape closes it
+table.insert(UISpecialFrames, "AutoLazyTray") -- Escape closes it; the game and every addon count this list so (KP-65)
 
 local launcher = CreateFrame("Button", "AutoLazyButton", UIParent)
 launcher:SetWidth(32)
