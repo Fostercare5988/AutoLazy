@@ -69,7 +69,7 @@ local function Layout()
         end
     end
     placing = nil
-    tray:SetWidth(2 * EDGE + math.max(1, math.min(n, COLUMNS)) * CELL)
+    tray:SetWidth(2 * EDGE + math.clamp(n, 1, COLUMNS) * CELL)
     tray:SetHeight(2 * EDGE + math.max(1, math.ceil(n / COLUMNS)) * CELL)
     local x, y = launcher:GetCenter()
     local v = y > UIParent:GetHeight() / 2 and "TOP" or "BOTTOM"
