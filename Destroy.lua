@@ -22,6 +22,20 @@ local function Held()
     end
 end
 
+-- The game's row of three buttons starts 28 from the popup's left edge, over the warning
+-- icon (12 to 76: StaticPopup.xml:65, StaticPopup.lua:1711). Narrower buttons in a wider
+-- popup start at 82, as clear of it as the row of two. The next StaticPopup_Show sets every
+-- width and anchor again; until then maxWidthSoFar keeps the game from narrowing it.
+local function Fit()
+    local dialog = StaticPopup_FindVisible("DELETE_ITEM")
+    local name = dialog and dialog:GetName()
+    if not name or not _G[name .. "Button3"]:IsShown() then return end
+    for i = 1, 3 do _G[name .. "Button" .. i]:SetWidth(100) end
+    _G[name .. "Button1"]:SetPoint("BOTTOMRIGHT", dialog, "BOTTOM", -63, 16)
+    dialog:SetWidth(490)
+    dialog.maxWidthSoFar = 490
+end
+
 local on = {}
 
 -- UIParent shows its popup first: it registers the event at load (UIParent.lua:99, 358).
@@ -35,6 +49,8 @@ function on.DELETE_ITEM_CONFIRM(name, quality)
     elseif quality <= db.destroyUpTo and not IsShiftKeyDown() and Held() then
         DeleteCursorItem()
         StaticPopup_Hide("DELETE_ITEM")
+    else
+        Fit()
     end
 end
 
